@@ -435,11 +435,33 @@ body.kbd .app{padding-bottom:0}
   .app,.nav,.modal{max-width:min(92vw,880px)!important}
   .viewport{padding:0 28px 26px}
 }
+
+/* ---- 예시 데이터 체험 모드 (기록 0개 첫 방문자용 미리보기) ---- */
+#demoBanner{flex:0 0 auto;padding:0 12px 8px;background:var(--bg);border-bottom:1px solid #eee5ed;box-shadow:0 7px 14px #59466b0d;position:relative;z-index:5}
+#demoBanner[hidden]{display:none}
+.demo-banner{display:flex;align-items:center;gap:9px;margin:8px 0 0;padding:9px 10px 9px 11px;border-radius:15px;background:linear-gradient(120deg,#eef4f6,#f5eefb);border:1px solid #ddd3ec;box-shadow:0 4px 12px #59466b12}
+.demo-banner .db-dot{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#8a6fb0;font-size:13px;box-shadow:0 2px 6px #8a6fb01f}
+.demo-banner .db-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.demo-banner .db-t b{font-size:11.5px;font-weight:850;color:#5b4a6e;letter-spacing:-.3px}
+.demo-banner .db-t span{font-size:10px;line-height:1.45;color:#8c7f97;letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo-banner .db-exit{flex:0 0 auto;border:0;border-radius:999px;background:#fff;color:#6a5580;font:inherit;font-size:10.5px;font-weight:850;letter-spacing:-.3px;padding:8px 10px;min-height:34px;box-shadow:0 2px 7px #59466b14;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+.demo-banner .db-exit:active{transform:scale(.97)}
+.demo-links{display:flex;gap:6px;padding:6px 1px 0;flex-wrap:wrap}
+.demo-links button{border:1px solid #e2d8ee;background:#fffdfa;color:#7a6690;font:inherit;font-size:10px;font-weight:800;border-radius:999px;padding:5px 9px;cursor:pointer;touch-action:manipulation}
+.demo-links button:active{transform:scale(.97)}
+.demo-extras{margin-top:6px}
+.demo-sec-h{display:flex;align-items:center;gap:8px;margin:18px 2px 2px;font-size:10.5px;font-weight:850;letter-spacing:.2px;color:#8a79a0;text-align:center}
+.demo-sec-h:before,.demo-sec-h:after{content:'';flex:1 1 auto;height:1px;background:linear-gradient(90deg,transparent,#e4d9ef)}
+.demo-sec-h:after{background:linear-gradient(90deg,#e4d9ef,transparent)}
+.demo-card-frame{background:linear-gradient(180deg,#f6f0fb,#eef4f6);border:1px solid #e7ddf3;border-radius:16px;padding:8px;display:flex;justify-content:center;min-height:120px;align-items:center}
+.demo-card-img{display:block;width:100%;max-width:250px;height:auto;border-radius:10px;box-shadow:0 7px 18px #59466b1f}
+.demo-entry{background:linear-gradient(125deg,#f7f1fd,#eef4f6);border-color:#e3d8ee}
 </style></head><body class="ko"><main class="app">
 <header class="appbar">
 <div class="ab-brand"><div class="logo">🧊</div><div class="ab-text"><h1><span class="ko">마음의 빙산</span><span class="en">Mind&rsquo;s Iceberg</span></h1><i id="abSub">홈</i></div></div>
 <div class="ab-actions"><button class="pill safety" id="safetyBtn" type="button" onclick="openSafety()" aria-label="위기 안전 안내 · Crisis support">🆘<span class="ko">안전</span><span class="en">SOS</span></button><div class="langtog" role="group" aria-label="Language"><button type="button" id="langKo" onclick="setLang('ko')">KO</button><button type="button" id="langEn" onclick="setLang('en')">EN</button></div><button class="ab-btn gearbtn" id="gearBtn" aria-label="설정" onclick="show('settings')">✦</button></div>
 </header>
+<div id="demoBanner" hidden></div>
 <div class="viewport" id="viewport">
 
 <section id="home" class="view active"><div id="checkinBanner"></div><div class="hero"><div class="eyebrow">A LITTLE SPACE FOR YOU ☁️</div><h2><span class="ko">보이는 마음 아래,<br>반복되는 내 마음을 천천히</span><span class="en">Under what shows,<br>the feelings that keep returning</span></h2><p><span class="ko">오늘 있었던 일과 그때의 마음을 적어두면,<br>자주 돌아오는 상황과 감정, 그 아래 바람이 보이기 시작해요.</span><span class="en">Write down what happened and how it felt,<br>and the situations, feelings and wishes that keep returning begin to show.</span></p></div>
@@ -679,6 +701,7 @@ function normalizeRecord(r){
   };
 }
 function persist(){
+  if(typeof DEMO_ON!=='undefined'&&DEMO_ON){ return; }
   try{ localStorage.setItem(LS_RECORDS,JSON.stringify(records)); }
   catch(e){ alert(tr('기기에 저장할 공간이 부족해요. 리포트 탭에서 기록을 백업해 주세요.','There is not enough space on this device. Back up your entries from the Report tab.')); }
 }
@@ -3618,7 +3641,7 @@ function show2(id){
   if(id==='quick') renderQuick();
   if(id==='tap') renderTap();
   if(id==='deep') renderDeep();
-  if(id==='detail'){ if(detailId!=null) openDetail(detailId); }
+  if(id==='detail'){ if(detailId!=null && !window.__detailBusy) openDetail(detailId); }
   if(id==='discovery'){ if(detailId!=null) renderDiscovery(detailId); }
   if(id==='settings') renderSettings();
   if(id==='type') renderType();
@@ -4707,7 +4730,8 @@ function renderHomeTop(){
     }else{
       el.innerHTML='<div class="card"><div class="card-title">🌱 '+tr('첫 기록에서 시작돼요','It starts with one entry')+'</div>'
         +'<p style="margin:0;font-size:13px;line-height:1.78;color:#5d5266">'+tr('오늘 있었던 일 하나에 감정 이름만 붙여도 충분해요. 세 번쯤 쌓이고 서로 다른 날에 나타나면 그때 처음으로 단서를 조심스럽게 보여드릴게요.','Naming one feeling for one thing that happened is enough. After about three entries on different days, the first clue appears — carefully.')+'</p>'
-        +'<button class="btn" style="margin-top:10px" onclick="startNew()">'+tr('☁️ 첫 마음 기록하기','☁️ Write the first entry')+'</button></div>';
+        +'<button class="btn" style="margin-top:10px" onclick="startNew()">'+tr('☁️ 첫 마음 기록하기','☁️ Write the first entry')+'</button>'
+        +'<button class="btn secondary small demo-entry" style="margin-top:8px" onclick="startDemo()">'+tr('🧊 예시 데이터로 미리 보기','🧊 Preview with example data')+'</button></div>';
     }
   }
   var ch=document.getElementById('chalHome');
@@ -4782,10 +4806,17 @@ function renderMap(){
   if(cards.length){
     html+='<div class="card"><div class="card-title">✨ '+tr('관찰된 단서와 연결','Clues and links')+'</div>'+cards.join('')+'</div>';
   }else{
-    html+='<div class="card"><div class="empty">'+tr('아직 지도에 그릴 단서가 없어요 🧊<br>서로 다른 날에 기록이 세 개쯤 모이면 첫 단서를 보여드릴게요.','No clues to draw yet 🧊<br>Around three entries on different days and the first clue appears.')+'</div><button class="btn" style="margin-top:6px" onclick="startNew()">'+tr('☁️ 기록 남기기','☁️ Write an entry')+'</button></div>';
+    html+='<div class="card"><div class="empty">'+tr('아직 지도에 그릴 단서가 없어요 🧊<br>서로 다른 날에 기록이 세 개쯤 모이면 첫 단서를 보여드릴게요.','No clues to draw yet 🧊<br>Around three entries on different days and the first clue appears.')+'</div><button class="btn" style="margin-top:6px" onclick="startNew()">'+tr('☁️ 기록 남기기','☁️ Write an entry')+'</button><button class="btn ghost small demo-entry" style="margin-top:6px" onclick="startDemo()">'+tr('🧊 예시 기록으로 먼저 구경하기','🧊 Look around with example entries')+'</button></div>';
   }
-  html+='<div class="row"><button class="btn" onclick="startNew()">'+tr('☁️ 오늘 마음 기록하기','☁️ Log today’s feeling')+'</button><button class="btn secondary" onclick="show(\'report\')">'+tr('리포트 보기','See report')+'</button></div>';
+  if(a.n>0&&!DEMO_ON){
+    html+='<div class="card" style="background:linear-gradient(120deg,#f9f4fb,#eef4f2);border-color:#e5dbee"><div class="card-title">🧊 '+tr('내 빙하 카드 공유','Share my iceberg card')+'</div><p class="prompt">'+tr('감정·욕구 라벨만 담은 익명 카드(PNG)예요. 일기 원문과 상황은 들어가지 않아요.','An anonymous PNG with only feeling and need labels. No diary text or situations.')+'</p><div class="row"><button class="btn small" onclick="shareIcebergCard()">'+tr('📤 공유','📤 Share')+'</button><button class="btn secondary small" onclick="saveShareCard()">'+tr('🖼 이미지 저장','🖼 Save image')+'</button></div></div>';
+  }
+  html+=demoExtrasHTML();
+  if(!DEMO_ON){
+    html+='<div class="row"><button class="btn" onclick="startNew()">'+tr('☁️ 오늘 마음 기록하기','☁️ Log today’s feeling')+'</button><button class="btn secondary" onclick="show(\'report\')">'+tr('리포트 보기','See report')+'</button></div>';
+  }
   el.innerHTML=html;
+  if(DEMO_ON) demoBuildCardPreview();
 }
 
 /* ---------- 층 / 패턴 근거 ---------- */
@@ -5106,7 +5137,7 @@ function renderReport(){
   html+='<div class="range">'+scopeLine(a)+'</div>';
   html+=reportTools();
   if(!n){
-    html+='<div class="card"><div class="empty">'+tr('이 기간에는 기록이 없어요 🌷<br>기록이 있어야 리포트가 만들어져요.','No entries in this period 🌷<br>A report needs entries.')+'</div><button class="btn" style="margin-top:6px" onclick="startNew()">'+tr('☁️ 기록 남기기','☁️ Write an entry')+'</button></div>';
+    html+='<div class="card"><div class="empty">'+tr('이 기간에는 기록이 없어요 🌷<br>기록이 있어야 리포트가 만들어져요.','No entries in this period 🌷<br>A report needs entries.')+'</div><button class="btn" style="margin-top:6px" onclick="startNew()">'+tr('☁️ 기록 남기기','☁️ Write an entry')+'</button><button class="btn ghost small demo-entry" style="margin-top:6px" onclick="startDemo()">'+tr('🧊 예시 기록으로 먼저 구경하기','🧊 Look around with example entries')+'</button></div>';
     html+=backupCardHTML();
     el.innerHTML=html; return;
   }
@@ -5196,7 +5227,8 @@ function openDetail(id){
     +'</div>'
     +'<button class="btn" onclick="openDeep('+r.id+')">'+tr('🧊 이 기록의 심층 리포트','🧊 The deep report for this entry')+'</button>'
     +'<div class="row" style="margin-top:9px"><button class="btn secondary small" onclick="detailId='+r.id+';show(\'discovery\')">'+tr('오늘의 발견 보기','See today’s discovery')+'</button><button class="btn secondary small" onclick="startEdit('+r.id+')">'+tr('수정','Edit')+'</button><button class="btn secondary small" onclick="deleteRecord('+r.id+')">'+tr('삭제','Delete')+'</button></div>';
-  show('detail');
+  window.__detailBusy=true;
+  try{ show('detail'); } finally { window.__detailBusy=false; }
 }
 
 /* ---------- AI 분석 카드 상단 (오늘 + 과거 연결 + 질문) ---------- */
@@ -5883,6 +5915,160 @@ function safetyReportHTML(){
   try{ setAppbarTitle(document.querySelector('.view.active') ? document.querySelector('.view.active').id : 'home'); }catch(e){}
 })();
 
+
+/* =========================================================
+   예시 데이터 체험 모드 — 기록이 0개인 첫 방문자용 미리보기
+   · 샘플 7건으로 빙하 지도 · 방어기제 · 공유 카드를 그려 본다.
+   · 체험 중에는 실제 기록(localStorage)을 읽지도 쓰지도 않는다:
+     records 배열만 잠시 바꿔 그리고, 나가면 loadAll()로 되돌린다.
+   · 기록 생성·수정·삭제·백업·AI 요청은 체험 중 잠근다(아래 가드).
+   ========================================================= */
+var DEMO_ON=false, DEMO_BACKUP=null;
+
+function demoAgo(n){
+  var d=new Date();
+  d.setDate(d.getDate()-n);
+  d.setHours(20,40,0,0);
+  return d.toISOString();
+}
+function demoRecords(){
+  var seed=[
+    {d:6,sit:'회의에서 의견을 말하려는데 팀장님이 먼저 결론을 냈다',cat:'일·업무',
+     emo:['답답함','서운함'],need:['인정','표현'],rea:['몸이 굳었다','말을 못 하고 삼켰다'],
+     th:'또 아무 말도 못 했다. 내 의견은 늘 없는 셈이 된다.',se:'다음 회의 전에는 하고 싶은 말을 한 줄이라도 적어가기'},
+    {d:5,sit:'친구가 약속 시간을 두 번이나 바꿨다',cat:'관계',
+     emo:['서운함'],need:['인정','관심'],rea:['웃으며 넘겼다'],
+     th:'괜찮다고 했지만 기다리는 동안 서운했다.',se:'다음엔 기다린 시간이 아까웠다고 먼저 말해보기'},
+    {d:4,sit:'엄마가 시험 준비는 어떻게 되냐고 물었다',cat:'가족',
+     emo:['답답함','불안함'],need:['이해','안정감'],rea:['말을 못 하고 삼켰다'],
+     th:'잘하고 있다고 했지만 사실은 불안했다.',se:'잘하고 있다는 말 대신 요즘 어려운 부분을 하나 말해보기'},
+    {d:3,sit:'내가 만든 자료가 다른 사람 이름으로 보고됐다',cat:'일·업무',
+     emo:['화남','서운함'],need:['인정','공정함'],rea:['말을 못 하고 삼켰다','혼자 계속 생각했다'],
+     th:'내 탓인가 싶다가도 억울했다.',se:'자료를 만들 때 내 이름이 들어갈 자리를 함께 정해두기'},
+    {d:2,sit:'오랜만에 친구에게 연락하려다 그냥 미뤘다',cat:'관계',
+     emo:['외로움','지침'],need:['관심'],rea:['다른 일로 바빴다'],
+     th:'연락할 타이밍을 놓친 것 같다.',se:'짧은 안부 한 줄이면 충분하다고 생각하기'},
+    {d:1,sit:'발표 전날 밤에 잠이 잘 오지 않았다',cat:'일·업무',
+     emo:['불안함','지침'],need:['안정감'],rea:['잠이 오지 않았다','혼자 계속 생각했다'],
+     th:'미리 다 준비해야 마음이 놓인다.',se:'발표 전날에는 준비를 10시에 끊고 5분 호흡하기'},
+    {d:0,sit:'회의에서 또 하고 싶은 말을 삼켰다',cat:'일·업무',
+     emo:['답답함','서운함'],need:['인정','표현'],rea:['괜찮은 척했어요','가슴이 답답했다'],
+     th:'괜찮은 척했지만 속은 계속 답답했다.',se:'회의 끝나고 팀장님께 의견 한 줄을 메시지로 남기기'}
+  ];
+  var out=seed.map(function(x,i){
+    return normalizeRecord({id:900000+i,date:demoAgo(x.d),situation:x.sit,situationCategory:x.cat,
+      emotions:x.emo.slice(),needs:x.need.slice(),reactions:x.rea.slice(),thoughts:x.th,other:x.th,
+      selfExpression:x.se,analysis:{confirmed:null,userFeedback:'',at:''},source:'demo',schema:3});
+  });
+  out.sort(function(a,b){ return new Date(b.date)-new Date(a.date); });
+  return out;
+}
+function demoNotice(){
+  try{ toast(tr('체험 중이에요 · 내 기록은 바뀌지 않아요','You are in the example walkthrough — your own entries stay unchanged')); }catch(e){}
+}
+function startDemo(){
+  if(DEMO_ON) return;
+  DEMO_BACKUP=records;
+  DEMO_ON=true;
+  records=demoRecords();
+  try{ renderDemoBanner(); }catch(e){}
+  show('map');
+  try{ toast(tr('예시 기록 7개로 둘러보는 중이에요','Looking around with 7 example entries')); }catch(e){}
+}
+function endDemo(){
+  if(!DEMO_ON) return;
+  DEMO_ON=false;
+  try{ loadAll(); }catch(e){ records=DEMO_BACKUP||[]; }   /* 실제 기록을 저장소에서 그대로 되살린다 */
+  DEMO_BACKUP=null;
+  try{ renderDemoBanner(); }catch(e){}
+  show('home');
+  try{ toast(tr('내 기록으로 돌아왔어요','Back to your own entries')); }catch(e){}
+}
+function endDemoHome(){
+  endDemo();
+  setTimeout(function(){ try{ startNew(); }catch(e){} },140);
+}
+function demoScroll(id){
+  var el=document.getElementById(id);
+  if(el){ try{ el.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){ try{ el.scrollIntoView(); }catch(x){} } }
+}
+function renderDemoBanner(){
+  var el=document.getElementById('demoBanner');
+  if(!el) return;
+  try{ document.body.classList.toggle('demo-on',!!DEMO_ON); }catch(e){}
+  if(!DEMO_ON){ el.hidden=true; el.innerHTML=''; return; }
+  el.hidden=false;
+  el.innerHTML='<div class="demo-banner" role="status">'
+    +'<span class="db-dot" aria-hidden="true">✦</span>'
+    +'<div class="db-t"><b>'+tr('예시 데이터로 보는 중','Looking around with example data')+'</b>'
+    +'<span>'+tr('샘플 기록 7개 · 내 기록은 그대로 있어요','7 sample entries · your own entries stay as they are')+'</span></div>'
+    +'<button type="button" class="db-exit" onclick="endDemo()" aria-label="'+tr('내 기록으로 돌아가기','Back to my own entries')+'">'+tr('내 기록으로 돌아가기','My entries')+'</button></div>'
+    +'<div class="demo-links">'
+    +'<button type="button" onclick="show(\'map\')">'+tr('빙하 지도','Glacier map')+'</button>'
+    +'<button type="button" onclick="demoScroll(\'demoExtras\')">'+tr('방어기제 · 공유 카드 ↓','Defence · share card ↓')+'</button>'
+    +'</div>';
+}
+function demoExtrasHTML(){
+  if(!DEMO_ON) return '';
+  var d=defAnalyze(records);
+  var m=d.main, s=d.second;
+  var h='<div id="demoExtras" class="demo-extras">';
+  h+='<div class="demo-sec-h">'+tr('예시 기록으로 미리 보는 화면','A preview made with the sample entries')+'</div>';
+  h+='<div class="card"><div class="card-title">🛡 '+tr('예시 속 방어기제','The defence in the sample')+'</div>'
+    +'<div class="def-hero"><div class="dn">'+esc(m.name)+'</div><div class="dc">'+esc(m.core)+'</div>'
+    +'<div class="def-line"><div class="dk">'+tr('가면','Mask')+'</div><div class="dv">'+esc(m.mask)+'</div></div>'
+    +'<div class="def-line"><div class="dk">'+tr('왜','Why')+'</div><div class="dv">'+esc(m.why)+'</div></div>'
+    +'<div class="def-line"><div class="dk">'+tr('한 걸음','One step')+'</div><div class="dv">'+esc(m.tip)+'</div></div></div>'
+    +defBars(d,3)
+    +(s? '<p class="quiet" style="margin-top:9px">'+tr('그 아래에 ‘'+esc(s.name)+'’의 결도 함께 보여요.','A thread of “'+esc(s.name)+'” shows underneath too.')+'</p>' : '')
+    +'<p class="quiet" style="margin-top:8px">'+tr('내 기록이 쌓이면 기록마다 심층 리포트에서 내 방어 방식을 볼 수 있어요.','As your entries gather, each entry’s deep report shows your own defence.')+'</p></div>';
+  h+='<div class="card"><div class="card-title">🖼 '+tr('공유 카드 미리보기','Share card preview')+'</div>'
+    +'<div class="demo-card-frame" id="demoCardFrame"><div class="empty" style="padding:26px 6px"><span class="spin"></span> '+tr('카드를 만드는 중…','Building the card…')+'</div></div>'
+    +'<p class="quiet" style="margin-top:9px">'+tr('감정·욕구 라벨만 담은 1080×1350 익명 카드예요. 일기 원문은 들어가지 않아요. 내 기록으로도 같은 카드를 공유할 수 있어요.','A 1080×1350 anonymous card with only feeling and need labels — no diary text. Your own entries make the same card.')+'</p></div>';
+  h+='<div class="card demo-entry"><div class="card-title">'+tr('예시는 여기까지예요','The sample stops here')+'</div>'
+    +'<p class="prompt" style="margin-bottom:10px">'+tr('지금까지 본 화면은 모두 예시 데이터로 그린 것이고, 내 기록은 하나도 바뀌지 않았어요.','Everything you just saw was drawn from example data; none of your own entries changed.')+'</p>'
+    +'<button class="btn" onclick="endDemo()">'+tr('내 기록으로 돌아가기','Back to my own entries')+'</button>'
+    +'<button class="btn secondary small" style="margin-top:8px" onclick="endDemoHome()">'+tr('첫 기록 남기러 가기','Write my first entry')+'</button></div>';
+  h+='</div>';
+  return h;
+}
+function demoBuildCardPreview(){
+  var frame=document.getElementById('demoCardFrame');
+  if(!frame) return;
+  setTimeout(function(){
+    try{
+      var c=buildShareCard();
+      var img=document.createElement('img');
+      img.className='demo-card-img';
+      img.alt=tr('예시 기록으로 만든 공유 카드 미리보기','Share card preview built from the sample entries');
+      img.src=c.toDataURL('image/png');
+      frame.innerHTML='';
+      frame.appendChild(img);
+    }catch(e){
+      frame.innerHTML='<div class="empty" style="padding:20px 6px">'+tr('미리보기를 만들지 못했어요.','The preview could not be built.')+'</div>';
+    }
+  },60);
+}
+
+/* ---------- 체험 중 잠그는 동작 (내 기록 보호) ---------- */
+(function(){
+  var names=['startNew','startQuick','startTap','saveRecord','saveQuick','saveTap','saveSentence',
+    'startEdit','deleteRecord','setAnalysisFeedback','toggleExclude','askAI','askAIFor','askAIAndScroll',
+    'exportData','triggerImport','togglePinPatternBtn','togglePinRecordBtn','removePinBtn','pinTier',
+    'feedbackPattern','tierConfirm','cloudSignIn','cloudSignUp'];
+  for(var i=0;i<names.length;i++){
+    (function(n){
+      var f=window[n];
+      if(typeof f!=='function') return;
+      window[n]=function(){
+        if(typeof DEMO_ON!=='undefined'&&DEMO_ON){ demoNotice(); return; }
+        return f.apply(this,arguments);
+      };
+    })(names[i]);
+  }
+})();
+
+try{ renderDemoBanner(); }catch(e){}
 </script>
 <script>
 /* =========================================================
