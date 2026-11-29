@@ -5980,6 +5980,11 @@ function endDemo(){
   DEMO_ON=false;
   try{ loadAll(); }catch(e){ records=DEMO_BACKUP||[]; }   /* 실제 기록을 저장소에서 그대로 되살린다 */
   DEMO_BACKUP=null;
+  /* 예시 기록을 가리키던 상세·심층 화면 표시를 비운다(없는 기록 화면 방지) */
+  try{
+    if(detailId!=null && !records.some(function(r){ return r.id===detailId; })) detailId=null;
+    if(deepId!=null && !records.some(function(r){ return r.id===deepId; })) deepId=null;
+  }catch(e){}
   try{ renderDemoBanner(); }catch(e){}
   show('home');
   try{ toast(tr('내 기록으로 돌아왔어요','Back to your own entries')); }catch(e){}
