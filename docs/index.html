@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fbf7f3"><title>마음의 빙산</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fbf7f3"><script>try{if(localStorage.getItem('maeum-theme')==='deep'){document.documentElement.setAttribute('data-theme','deep');var _tc=document.querySelector('meta[name="theme-color"]');if(_tc)_tc.setAttribute('content','#0b1420');}}catch(e){}</script><title>마음의 빙산</title>
 <meta name="description" content="오늘의 마음을 기록하고, 반복되는 상황·감정·욕구의 단서를 발견하는 자기 탐구 앱.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -456,6 +456,332 @@ body.kbd .app{padding-bottom:0}
 .demo-card-frame{background:linear-gradient(180deg,#f6f0fb,#eef4f6);border:1px solid #e7ddf3;border-radius:16px;padding:8px;display:flex;justify-content:center;min-height:120px;align-items:center}
 .demo-card-img{display:block;width:100%;max-width:250px;height:auto;border-radius:10px;box-shadow:0 7px 18px #59466b1f}
 .demo-entry{background:linear-gradient(125deg,#f7f1fd,#eef4f6);border-color:#e3d8ee}
+
+/* ---- 🖼 공유 카드 테마 선택 (3종) ---- */
+.card-themes{display:flex;gap:6px;margin:3px 0 9px}
+.ct-btn{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;border:1px solid var(--line);background:#fffdfa;border-radius:14px;padding:8px 4px 7px;font:inherit;font-size:10.5px;font-weight:800;letter-spacing:-.3px;color:#5f5169;cursor:pointer;touch-action:manipulation;line-height:1.25}
+.ct-btn:active{transform:scale(.97)}
+.ct-btn[aria-pressed="true"]{border-color:#c9b3e2;background:#f4eefc;color:#5b4374;box-shadow:0 3px 10px #6a4b8c1f}
+.ct-sw{display:block;width:100%;height:25px;border-radius:9px;border:1px solid #e6dcef}
+.ct-sw.glacier{background:linear-gradient(180deg,#fdfaff 0 42%,#e7dff5 42% 58%,#b6a3d1)}
+.ct-sw.night{background:linear-gradient(180deg,#0a1526 0 42%,#122c46 42% 58%,#071625)}
+.ct-sw.dawn{background:linear-gradient(180deg,#fdf9f7 0 42%,#e6e9ef 42% 58%,#b0b9c7)}
+.card-frame{background:#f6f0fb;border:1px solid #e7ddf3;border-radius:16px;padding:8px;display:flex;justify-content:center;min-height:120px;align-items:center;margin:0 0 10px}
+.card-preview-canvas{display:block;width:100%;max-width:236px;height:auto;border-radius:10px;box-shadow:0 7px 18px #59466b1f}
+.ct-load{font-size:11.5px;line-height:1.6;color:#9a8aa8}
+html[data-theme="deep"] .ct-btn{background:#16242f;border-color:#263646;color:#b3c3d3}
+html[data-theme="deep"] .ct-btn[aria-pressed="true"]{background:#1d3348;border-color:#4b7ba4;color:#d9eaf9;box-shadow:0 3px 10px #0000004d}
+html[data-theme="deep"] .ct-sw{border-color:#2b3b4b}
+html[data-theme="deep"] .card-frame{background:linear-gradient(180deg,#182635,#16262c);border-color:#2b3c4c}
+html[data-theme="deep"] .ct-load{color:#93a7b9}
+@media screen and (max-width:360px){.ct-btn{font-size:9.5px;padding:7px 2px 6px}}
+
+/* =========================================================
+   🌙 다크 심해 모드 (야간 테마) — html[data-theme="deep"]
+   · 화면(스크린)에서만 적용하고 인쇄/PDF는 밝은 종이 그대로 둔다.
+   · 색은 CSS 변수(:root)와 하드코딩된 밝은 면·어두운 글자를 함께 덮는다.
+   ========================================================= */
+@media screen{
+html[data-theme="deep"]{--bg:#0b1420;--paper:#131f2c;--ink:#e8eff7;--muted:#96a8ba;--lav:#4f7fa9;--lavdeep:#8fb8d8;--lavp:#1b2b3a;--pink:#2b1e26;--mint:#16292a;--line:#22323f;--shadow:0 9px 26px #0000005c}
+html[data-theme="deep"] body{background:#0b1420;color:var(--ink)}
+html[data-theme="deep"] .app{background:radial-gradient(ellipse at 90% 8%,#1b2d40 0,transparent 36%),linear-gradient(180deg,#0d1824,#0a1219)}
+html[data-theme="deep"] header.appbar{background:rgba(13,22,32,.9);border-bottom-color:#22323f}
+html[data-theme="deep"] .logo{background:#1b2b3a}
+html[data-theme="deep"] .ab-text i{color:#8296a8}
+html[data-theme="deep"] .ab-btn{color:#8fb0c9}
+html[data-theme="deep"] .ab-btn:active{background:#1b2a38}
+html[data-theme="deep"] .pill.safety{border-color:#3c282d;background:linear-gradient(180deg,#2a1d21,#241719);color:#e0a3ac}
+html[data-theme="deep"] .langtog{background:#182634}
+html[data-theme="deep"] .langtog button{color:#8ea3b6}
+html[data-theme="deep"] .langtog button.on{background:#2b4155;color:#dcebf8;box-shadow:0 2px 8px #00000059}
+html[data-theme="deep"] .nav{background:rgba(10,18,26,.95);border-top-color:#22323f}
+html[data-theme="deep"] .navbtn{color:#7d92a5}
+html[data-theme="deep"] .navbtn.active{color:#a9cbe6;background:linear-gradient(180deg,#1a2b3a,#16242f)}
+html[data-theme="deep"] .hero .eyebrow{color:#8fb8d8}
+html[data-theme="deep"] .hero p,html[data-theme="deep"] .prompt,html[data-theme="deep"] .quiet,html[data-theme="deep"] .empty,html[data-theme="deep"] .range{color:#95a7b9}
+html[data-theme="deep"] .card{background:#131f2c;border-color:#22323f}
+html[data-theme="deep"] .card-title{color:#eaf1f8}
+html[data-theme="deep"] .entry{background:#13202c;border-color:#22323f}
+html[data-theme="deep"] .entry-top{color:#8296a8}
+html[data-theme="deep"] .entry p{color:#a7b7c7}
+html[data-theme="deep"] .entry-sub{color:#94a7b9}
+html[data-theme="deep"] .btn.secondary{background:#1b2a38;color:#c3d5e5}
+html[data-theme="deep"] .btn.ghost{color:#9fc4e2}
+html[data-theme="deep"] .btn.quick{background:linear-gradient(120deg,#3a2f1e,#332424);color:#ecc9a4;box-shadow:0 5px 12px #0000004d}
+html[data-theme="deep"] .btn.quick:disabled{background:#1c2530;color:#6c7b8b;box-shadow:none}
+/* 홈 · 퀵 · 원탭 진입 카드 */
+html[data-theme="deep"] .quick-teaser{background:linear-gradient(120deg,#2b2419,#251d21);border-color:#3b2f22}
+html[data-theme="deep"] .quick-teaser .qt-t{color:#c8b28f}
+html[data-theme="deep"] .quick-teaser .qt-t b{color:#ecd8b8}
+html[data-theme="deep"] .quick-teaser .qt-a{color:#a08a6c}
+html[data-theme="deep"] .tap-teaser{background:linear-gradient(120deg,#161f2b,#191a2c);border-color:#24313f}
+html[data-theme="deep"] .tap-teaser .qt-t{color:#a9bccf}
+html[data-theme="deep"] .tap-teaser .qt-t b{color:#d5e3f1}
+html[data-theme="deep"] .tap-teaser .qt-a{color:#7d93ad}
+html[data-theme="deep"] .quick-teaser .qt-ico,html[data-theme="deep"] .tap-teaser .qt-ico,html[data-theme="deep"] .map-teaser .mt-ico,html[data-theme="deep"] .banner .bn-ico{background:#1a2733;box-shadow:0 4px 10px #0000004d}
+html[data-theme="deep"] .quick-step,html[data-theme="deep"] .tap-h{color:#cdd9e6}
+html[data-theme="deep"] .quick-step b,html[data-theme="deep"] .tap-h b,html[data-theme="deep"] .flow .fs .n{background:#1c2c3b;color:#a9c9e6}
+html[data-theme="deep"] .quick-step em,html[data-theme="deep"] .tap-h em,html[data-theme="deep"] .tap-count{color:#8298ab}
+html[data-theme="deep"] .quick-tip{background:#241f16;border-color:#3a3220;color:#cbb08a}
+html[data-theme="deep"] .quick-tip b{color:#e6c99f}
+html[data-theme="deep"] .sit-help{background:#16232f;border-color:#2b3b4b}
+html[data-theme="deep"] .sit-help .sit-h{color:#a4bccc}
+html[data-theme="deep"] .sit-help .sit-h span{color:#7f97aa}
+html[data-theme="deep"] .sit-help .sit-ex{color:#879aad}
+html[data-theme="deep"] .sit-help .sit-ex b{color:#a4bccc}
+html[data-theme="deep"] .tap-preview{background:#16232f;border-color:#2b3b4b;color:#a9bccf}
+html[data-theme="deep"] .tap-preview b{color:#c9dcf0}
+html[data-theme="deep"] .tap-chips .chip.selected{background:#1d3348;border-color:#3f6b92;color:#d7e8f7}
+/* 빙산 · 층 안내 */
+html[data-theme="deep"] .iceberg-wrap{background:linear-gradient(180deg,#152536,#12232f)}
+html[data-theme="deep"] .ice-hint{color:#8fa3b5}
+html[data-theme="deep"] .layer-info{background:#16242f;border-color:#263646;color:#aab9c8}
+/* 입력 · 칩 */
+html[data-theme="deep"] .field,html[data-theme="deep"] .input,html[data-theme="deep"] .timeinput{background:#16242f;border-color:#263646;color:var(--ink)}
+html[data-theme="deep"] .timeinput{color:#c9d7e5}
+html[data-theme="deep"] .chip{background:#16242f;border-color:#263646;color:#b7c7d7}
+html[data-theme="deep"] .chip.selected{background:#1d3348;border-color:#4b7ba4;color:#d9eaf9}
+html[data-theme="deep"] .steps .step{color:#7f93a6}
+html[data-theme="deep"] .steps .step b{background:#1c2b39;color:#8fa3b5}
+html[data-theme="deep"] .steps .step.on{color:#a9c9e6}
+html[data-theme="deep"] .steps .step.on b{background:var(--lav);color:#fff}
+/* 7일 탐험 · 스트릭 */
+html[data-theme="deep"] .chal{background:linear-gradient(120deg,#1a2433,#16262a);border-color:#26333f}
+html[data-theme="deep"] .chal-top b{color:#dbe6f1}
+html[data-theme="deep"] .chal-top .cb{background:#1b2a38;border-color:#2c3f52;color:#b6cde3}
+html[data-theme="deep"] .chal-dots .d i{background:#16242f;border-color:#2c3d4c;color:#8297aa}
+html[data-theme="deep"] .chal-dots .d.on i{background:linear-gradient(140deg,#5b82a7,#3f6b92);border-color:#4f7ba4;color:#fff;box-shadow:0 4px 10px #00000059}
+html[data-theme="deep"] .chal-dots .d.today i{outline-color:#3b5670}
+html[data-theme="deep"] .chal-dots .d span{color:#8296a8}
+html[data-theme="deep"] .chal-sub{color:#a3b4c4}
+html[data-theme="deep"] .chal-sub b{color:#bcd6ec}
+html[data-theme="deep"] .chal-badge{background:#16292a;border-color:#2b4544;color:#9ccbb1}
+/* 알림 배너 */
+html[data-theme="deep"] .banner{background:linear-gradient(120deg,#152a2a,#1a2333);border-color:#26383c}
+html[data-theme="deep"] .banner.hot{background:linear-gradient(120deg,#2a2318,#241d26);border-color:#3d3226}
+html[data-theme="deep"] .banner .bn-t{color:#a9b8c7}
+html[data-theme="deep"] .banner .bn-t b{color:#e0e9f2}
+html[data-theme="deep"] .banner .bn-go{background:#4f7fa9;color:#fff}
+html[data-theme="deep"] .banner .bn-x{color:#8298ab}
+/* 리포트 · 심층 · 패턴 카드 */
+html[data-theme="deep"] .sol{background:#14212d;border-color:#263646}
+html[data-theme="deep"] .sol .sh{color:#a4bccc}
+html[data-theme="deep"] .sol .sh b{background:#1c2c3b;color:#a9c9e6}
+html[data-theme="deep"] .sol .st{color:#c3d1df}
+html[data-theme="deep"] .sol .sm{background:#182633;color:#b6c5d4}
+html[data-theme="deep"] .sol .sm b{color:#a9c9e6}
+html[data-theme="deep"] .sol .sx{color:#879aad}
+html[data-theme="deep"] .copybtn{background:#1e2d3c;color:#a9c9e6}
+html[data-theme="deep"] details.ev{background:#131f2c}
+html[data-theme="deep"] details.ev summary{color:#d3e0ee;border-color:#22323f}
+html[data-theme="deep"] details.ev summary .ev-a{color:#8fb0c9}
+html[data-theme="deep"] .ev-item{border-color:#22323f}
+html[data-theme="deep"] .ev-item b{color:#a9c9e6}
+html[data-theme="deep"] .ev-item .cite{color:#879aad}
+html[data-theme="deep"] .ev-item p{color:#b6c5d4}
+html[data-theme="deep"] .sec-h{color:#a9c9e6}
+html[data-theme="deep"] .sec p{color:#b7c6d5}
+html[data-theme="deep"] .deep-ice{background:linear-gradient(180deg,#16232f,#172635 44%,#1c2c3e 52%,#18283a);border-color:#2c3d4f}
+html[data-theme="deep"] .zone.above{background:linear-gradient(180deg,#16232f,#182635)}
+html[data-theme="deep"] .zone.below{background:linear-gradient(180deg,#1b2b3d,#17263a)}
+html[data-theme="deep"] .zone-label{color:#93a9bb}
+html[data-theme="deep"] .zone.below .zone-label{color:#b3cde4}
+html[data-theme="deep"] .water{border-top-color:#4b6b8c}
+html[data-theme="deep"] .water span{background:#1d2f42;color:#b3cde4}
+html[data-theme="deep"] .tag{background:#172533;border-color:#263646;color:#bdcbd9}
+html[data-theme="deep"] .tag.surface{background:#221d15;border-color:#463a28;color:#d8bf97}
+html[data-theme="deep"] .tag.depth{background:#1a2b3d;border-color:#3a5266;color:#c3d9ec}
+html[data-theme="deep"] .nvc{background:#14212d;border-color:#263646}
+html[data-theme="deep"] .nvc .r{border-color:#22323f;color:#c2d0de}
+html[data-theme="deep"] .nvc .k{color:#879aad}
+html[data-theme="deep"] .nvc .v{color:#c2d0de}
+html[data-theme="deep"] .mini{background:#14212d;border-color:#263646;color:#c2d0de}
+html[data-theme="deep"] .mini .k{color:#879aad}
+html[data-theme="deep"] .mini b{color:#a9c9e6}
+html[data-theme="deep"] .quote{color:#c6d4e2;border-left-color:#4f7fa9}
+html[data-theme="deep"] .qbox,html[data-theme="deep"] .def-phrase,html[data-theme="deep"] .formula{background:linear-gradient(135deg,#182838,#17262c);color:#d6e3f0}
+html[data-theme="deep"] .def-phrase b,html[data-theme="deep"] .qbox b{color:#b7d5ee}
+html[data-theme="deep"] .formula.lock{color:#7f93a6}
+html[data-theme="deep"] .def-hero{background:linear-gradient(140deg,#182838,#16262a);border-color:#2b3c4c}
+html[data-theme="deep"] .def-hero .dn{color:#dbe8f4}
+html[data-theme="deep"] .def-hero .dc{color:#b3c3d3}
+html[data-theme="deep"] .def-line{color:#c2d0de}
+html[data-theme="deep"] .def-line .dk{color:#879aad}
+html[data-theme="deep"] .def-line .dv b{color:#a9c9e6}
+html[data-theme="deep"] .def-bars .bar-top b{color:#8fa3b5}
+html[data-theme="deep"] .bignum{color:#a9c9e6}
+html[data-theme="deep"] .seg{background:#182634}
+html[data-theme="deep"] .seg button{color:#93a7b9}
+html[data-theme="deep"] .seg button.on{background:#24384a;color:#dce9f6;box-shadow:0 2px 8px #0000004d}
+html[data-theme="deep"] .bar-row .bar-top{color:#c2d0de}
+html[data-theme="deep"] .bar-top b{color:#a9c9e6}
+html[data-theme="deep"] .bar{background:#1c2a37}
+html[data-theme="deep"] .bar>i{background:linear-gradient(90deg,#6b9cc4,#4a7ba6)}
+html[data-theme="deep"] .week .wk b{color:#8fa3b5}
+html[data-theme="deep"] .week .wk i{background:#1e2c3a}
+html[data-theme="deep"] .week .wk i.has{background:linear-gradient(180deg,#6b9cc4,#4a7ba6)}
+html[data-theme="deep"] .week .wk span{color:#8296a8}
+html[data-theme="deep"] .layer-list{background:#14212d;border-color:#263646}
+html[data-theme="deep"] .lr{border-color:#22323f;color:#c2d0de}
+html[data-theme="deep"] .lr .k{color:#879aad}
+html[data-theme="deep"] .lr .v{color:#c2d0de}
+html[data-theme="deep"] .unlock .track{background:#1e2c3a}
+html[data-theme="deep"] .unlock .track>i{background:linear-gradient(90deg,#6b9cc4,#4a7ba6)}
+html[data-theme="deep"] .unlock .track>u{background:#0b1420}
+html[data-theme="deep"] .unlock .marks{color:#8296a8}
+html[data-theme="deep"] .unlock .next{color:#a3b4c4}
+html[data-theme="deep"] .unlock .next b{color:#bcd6ec}
+html[data-theme="deep"] .stage-chip{background:#14212d;border-color:#263646;color:#879aad}
+html[data-theme="deep"] .stage-chip b{color:#6d8296}
+html[data-theme="deep"] .stage-chip.done{background:#16292a;border-color:#2b4544;color:#9ccbb1}
+html[data-theme="deep"] .stage-chip.done b{color:#7fae95}
+html[data-theme="deep"] .stage-chip.on{background:linear-gradient(180deg,#1c2d3f,#1a2b3a);border-color:#3f6b92;color:#cfe4f5}
+html[data-theme="deep"] .stage-chip.on b{color:#8fb8d8}
+html[data-theme="deep"] .legend{color:#8fa3b5}
+html[data-theme="deep"] .map-teaser{background:linear-gradient(120deg,#182635,#16262c);border-color:#2b3c4c}
+html[data-theme="deep"] .map-teaser .mt-t{color:#b3c3d3}
+html[data-theme="deep"] .map-teaser .mt-t b{color:#dbe8f4}
+html[data-theme="deep"] .map-teaser .mt-a{color:#8fb0c9}
+/* 지도 · 단서 */
+html[data-theme="deep"] .clue{background:linear-gradient(135deg,#182838,#16262c);border-color:#2b3c4c}
+html[data-theme="deep"] .clue-h{color:#d3e0ee}
+html[data-theme="deep"] .clue-badge{background:#1b2a38;border-color:#2c3f52;color:#b6cde3}
+html[data-theme="deep"] .clue-say{color:#d6e3f0}
+html[data-theme="deep"] .read-note{background:#241f16;border-color:#3a3220;color:#cbb08a}
+html[data-theme="deep"] .read-note b{color:#e6c99f}
+html[data-theme="deep"] .layer-band.surface{background:linear-gradient(120deg,#1a2229,#1c1f22);border-color:#3a3226}
+html[data-theme="deep"] .layer-band.mid{background:linear-gradient(120deg,#1a2333,#1b2230);border-color:#2b3a4c}
+html[data-theme="deep"] .layer-band.deep{background:linear-gradient(120deg,#1d2c3f,#19283a);border-color:#33475c}
+html[data-theme="deep"] .layer-band .lb-k{color:#93a9bb}
+html[data-theme="deep"] .layer-band.deep .lb-k{color:#b3cde4}
+html[data-theme="deep"] .layer-band .lb-t b{color:#dbe8f4}
+html[data-theme="deep"] .layer-band.deep .lb-t b{color:#e3eef8}
+html[data-theme="deep"] .layer-band .lb-a{color:#8fb0c9}
+html[data-theme="deep"] .layer-band .lb-chips .tag{background:#172533;border-color:#3a3226;color:#c6d3e0}
+html[data-theme="deep"] .layer-band.mid .lb-chips .tag{border-color:#2b3a4c;color:#bcd2e6}
+html[data-theme="deep"] .layer-band.deep .lb-chips .tag{border-color:#33475c;background:#1a2b3d;color:#c3d9ec}
+html[data-theme="deep"] .pat-card{background:#14212d;border-color:#263646}
+html[data-theme="deep"] .pat-card.insight{background:linear-gradient(135deg,#182838,#15262b);border-color:#2b3c4c}
+html[data-theme="deep"] .pat-badge{background:#1d2f42;border-color:#33475c;color:#c3d9ec}
+html[data-theme="deep"] .pat-type{background:#1a2836;color:#93a7b9}
+html[data-theme="deep"] .pat-say{color:#c6d4e2}
+html[data-theme="deep"] .pat-fb button,html[data-theme="deep"] .tier-fb button{background:#16242f;border-color:#263646;color:#a9bccf}
+html[data-theme="deep"] .pat-fb button.on,html[data-theme="deep"] .tier-fb button.on{background:#1d3348;border-color:#4b7ba4;color:#d9eaf9}
+html[data-theme="deep"] .prio{background:#16232f;border-color:#2b3b4b}
+html[data-theme="deep"] .prio-h{color:#a4bccc}
+html[data-theme="deep"] .prio .qbox{background:#14212d;border-color:#2b3c4c}
+/* 월간 리포트 4섹션 */
+html[data-theme="deep"] .sec-num{background:#1d2f42;border-color:#33475c;color:#c3d9ec}
+html[data-theme="deep"] .sec-tt b{color:#e3eef8}
+html[data-theme="deep"] .sec-sub{color:#93a7b9}
+html[data-theme="deep"] .tiers{background:#14212d;border-color:#263646}
+html[data-theme="deep"] .tier{border-color:#22323f}
+html[data-theme="deep"] .tier.fact{background:#14212d}
+html[data-theme="deep"] .tier.pat{background:#172533}
+html[data-theme="deep"] .tier.inf{background:#182634}
+html[data-theme="deep"] .tier.cf{background:#152a28}
+html[data-theme="deep"] .tier .tk{color:#9db2c5}
+html[data-theme="deep"] .tier .tv{color:#c6d4e2}
+html[data-theme="deep"] .tier .lv{background:#1d2f42;color:#c3d9ec}
+html[data-theme="deep"] .tier-note{color:#93a7b9}
+html[data-theme="deep"] .sub-h{color:#a4bccc}
+html[data-theme="deep"] .delta-row{color:#c2d0de;border-bottom-color:#22323f}
+html[data-theme="deep"] .delta-row .dk{background:#1a2836;color:#93a7b9}
+html[data-theme="deep"] .delta-row .dv{color:#93a7b9}
+html[data-theme="deep"] .cmp2{border-color:#263646}
+html[data-theme="deep"] .cmp2-h{background:#182634;color:#93a7b9}
+html[data-theme="deep"] .cmp2-r{border-top-color:#22323f;color:#c2d0de}
+html[data-theme="deep"] .pin-item{background:#14212d;border-color:#263646}
+html[data-theme="deep"] .pin-t{color:#d3e0ee}
+html[data-theme="deep"] .pin-d{color:#8fa3b5}
+html[data-theme="deep"] details.legacy-ref{background:#16232f;border-color:#263646}
+html[data-theme="deep"] details.legacy-ref>summary{color:#a4bccc}
+html[data-theme="deep"] details.legacy-ref .card{background:#14212d}
+html[data-theme="deep"] .cmp-head,html[data-theme="deep"] .cmp-row .dl,html[data-theme="deep"] .cmp-row .nm{color:#93a7b9}
+html[data-theme="deep"] .cmp-row .nm{color:#c2d0de}
+html[data-theme="deep"] .cmp-bars i{background:#1c2a37}
+html[data-theme="deep"] .cmp-bars i u{background:#5b82a7}
+html[data-theme="deep"] .cmp-bars i.now u{background:#4f9c8b}
+html[data-theme="deep"] .cmp-stat{background:#172533;border-color:#263646;color:#93a7b9}
+html[data-theme="deep"] .cmp-stat b{color:#d3e0ee}
+html[data-theme="deep"] .cmp-flowline{background:#172533;color:#c2d0de}
+html[data-theme="deep"] .ai-chip{background:#1d2f42;border-color:#33475c;color:#bcd2e6}
+html[data-theme="deep"] .ai-arrow{color:#7d93ad}
+html[data-theme="deep"] .ai-box,html[data-theme="deep"] .ai-body{background:#16232f;border-color:#2b3b4b}
+html[data-theme="deep"] .ai-box .ai-h,html[data-theme="deep"] .ai-body .ai-h{color:#a4bccc}
+html[data-theme="deep"] .ai-body .ai-h .pill{background:#1d2f42;color:#bcd2e6}
+html[data-theme="deep"] .ai-text{color:#c6d4e2}
+html[data-theme="deep"] .ai-q{color:#b3cde4}
+html[data-theme="deep"] .ai-conn{background:#172533;border-color:#2b3b4b;color:#b6c5d4}
+html[data-theme="deep"] .ai-conn b{color:#a4bccc}
+html[data-theme="deep"] .spin{border-color:#2b3b4b;border-top-color:#8fb8d8}
+html[data-theme="deep"] .okline{color:#9ccbb1}
+html[data-theme="deep"] .errline{color:#e3a294}
+/* 설정 */
+html[data-theme="deep"] .bubble{background:#1d2b39;color:#a9bcd0}
+html[data-theme="deep"] .note{background:#241f16;border-color:#3a3220;color:#cbb08a}
+html[data-theme="deep"] .remrow .rl{color:#a9b8c7}
+html[data-theme="deep"] .remrow .rl b{color:#e0e9f2}
+html[data-theme="deep"] .switch{background:#25343f}
+html[data-theme="deep"] .switch.on{background:#4f7fa9}
+html[data-theme="deep"] .switch i{background:#e8eff7}
+html[data-theme="deep"] .badgeline{background:#1a2836;color:#a3b4c4}
+html[data-theme="deep"] .orgbox{background:#152431;border-color:#263646}
+html[data-theme="deep"] .orgbox .oh{color:#8fb0c9}
+html[data-theme="deep"] .orgrow{border-top-color:#22323f;color:#9db2c5}
+html[data-theme="deep"] .orgrow b{color:#c3d9ec}
+html[data-theme="deep"] .orglock{background:#14212d;border-color:#263646;color:#93a7b9}
+html[data-theme="deep"] .flow .fs{background:#16242f;border-color:#263646;box-shadow:none}
+html[data-theme="deep"] .flow .fs b{color:#c6d4e2}
+html[data-theme="deep"] .flow .fs span{color:#879aad}
+html[data-theme="deep"] .flow .fa{color:#5b7286}
+html[data-theme="deep"] .detail-label{color:#a9c9e6}
+/* 모달 · 바텀시트 · 토스트 */
+html[data-theme="deep"] .overlay{background:rgba(4,9,14,.62)}
+html[data-theme="deep"] .modal{background:#14212d;box-shadow:0 -14px 46px rgba(0,0,0,.55)}
+html[data-theme="deep"] .modal:before{background:#2a3c4c}
+html[data-theme="deep"] .modal h3{color:#eaf1f8}
+html[data-theme="deep"] .modal p{color:#a9b8c7}
+html[data-theme="deep"] .sheet-title{color:#eaf1f8}
+html[data-theme="deep"] .sheet-lead{color:#a9b8c7}
+html[data-theme="deep"] .sheet-lead b{color:#b7d5ee}
+html[data-theme="deep"] .call-row{background:#16242f;border-color:#263646}
+html[data-theme="deep"] .call-row:active{background:#1b2c3b}
+html[data-theme="deep"] .call-row b{color:#b7d5ee}
+html[data-theme="deep"] .call-row span{color:#c2d0de}
+html[data-theme="deep"] .call-row em{color:#879aad}
+html[data-theme="deep"] .info-row{color:#c2d0de;border-top-color:#22323f}
+html[data-theme="deep"] .info-row b{color:#93a7b9}
+html[data-theme="deep"] .disc{background:#241f16;border-color:#3a3220;color:#cbb08a}
+html[data-theme="deep"] .disc b{color:#e6c99f}
+html[data-theme="deep"] .info-sec h4{color:#93a7b9}
+html[data-theme="deep"] .toast{background:rgba(6,12,18,.96);box-shadow:0 10px 30px rgba(0,0,0,.55)}
+/* 7일 축하 팝업은 원래 밤 테마 — 그대로 두되 배경만 살짝 눌러준다 */
+html[data-theme="deep"] .d7ov{background:radial-gradient(90% 60% at 50% 42%,rgba(22,20,44,.9) 0%,rgba(9,10,20,.96) 70%),linear-gradient(180deg,rgba(12,11,26,.94),rgba(6,7,16,.97))}
+/* 예시 데이터 체험 모드 */
+html[data-theme="deep"] #demoBanner{background:#0b1420;border-bottom-color:#22323f;box-shadow:0 7px 14px #00000040}
+html[data-theme="deep"] .demo-banner{background:linear-gradient(120deg,#152431,#182435);border-color:#2b3b4b;box-shadow:0 4px 12px #00000040}
+html[data-theme="deep"] .demo-banner .db-dot{background:#1b2a38;color:#a9c9e6;box-shadow:none}
+html[data-theme="deep"] .demo-banner .db-t b{color:#dbe8f4}
+html[data-theme="deep"] .demo-banner .db-t span{color:#93a7b9}
+html[data-theme="deep"] .demo-banner .db-exit{background:#1d2f42;color:#c3d9ec;box-shadow:none}
+html[data-theme="deep"] .demo-links button{background:#16242f;border-color:#2b3b4b;color:#a9c9e6}
+html[data-theme="deep"] .demo-sec-h{color:#a4bccc}
+html[data-theme="deep"] .demo-sec-h:before{background:linear-gradient(90deg,transparent,#2b3b4b)}
+html[data-theme="deep"] .demo-sec-h:after{background:linear-gradient(90deg,#2b3b4b,transparent)}
+html[data-theme="deep"] .demo-card-frame{background:linear-gradient(180deg,#182635,#16262c);border-color:#2b3c4c}
+html[data-theme="deep"] .demo-entry{background:linear-gradient(125deg,#182435,#16262c);border-color:#2b3c4c}
+/* 인라인 스타일로 박힌 밝은 카드·어두운 글자도 함께 맞춘다 */
+html[data-theme="deep"] .card[style*="linear-gradient(120deg,#f9f4fb"]{background:linear-gradient(120deg,#172734,#16232f)!important;border-color:#29394a!important}
+html[data-theme="deep"] .card[style*="linear-gradient(140deg,#f8f3fb"]{background:linear-gradient(140deg,#172634,#16242c)!important;border-color:#29394a!important}
+html[data-theme="deep"] .card[style*="linear-gradient(180deg,#fffdfa,#fdf8f1"]{background:linear-gradient(180deg,#1a2430,#1d1e24)!important;border-color:#3c3428!important}
+html[data-theme="deep"] [style*="color:#5d5266"],html[data-theme="deep"] [style*="color:#544a60"],html[data-theme="deep"] [style*="color:#4f4260"],html[data-theme="deep"] [style*="color:#514661"],html[data-theme="deep"] [style*="color:#54456a"],html[data-theme="deep"] [style*="color:#54465f"],html[data-theme="deep"] [style*="color:#4a3d5c"],html[data-theme="deep"] [style*="color:#453853"]{color:#c9d7e5!important}
+html[data-theme="deep"] [style*="color:#5b4a6e"],html[data-theme="deep"] [style*="color:#5b4374"],html[data-theme="deep"] [style*="color:#61497e"],html[data-theme="deep"] [style*="color:#6b5583"],html[data-theme="deep"] [style*="color:#6a5580"],html[data-theme="deep"] [style*="color:#7d669b"]{color:#b7d3ec!important}
+html[data-theme="deep"] [style*="color:#7c7186"],html[data-theme="deep"] [style*="color:#7f7189"],html[data-theme="deep"] [style*="color:#7c6b92"],html[data-theme="deep"] [style*="color:#6f5c8a"],html[data-theme="deep"] [style*="color:#6a5a78"]{color:#a4b6c8!important}
+html[data-theme="deep"] [style*="color:#8a79a0"],html[data-theme="deep"] [style*="color:#9a8aa8"],html[data-theme="deep"] [style*="color:#a496b1"],html[data-theme="deep"] [style*="color:#a394ad"],html[data-theme="deep"] [style*="color:#a99cb2"],html[data-theme="deep"] [style*="color:#a48db8"]{color:#8b9fb2!important}
+html[data-theme="deep"] [style*="color:#8a7355"],html[data-theme="deep"] [style*="color:#7a6040"]{color:#d5b993!important}
+}
+
 </style></head><body class="ko"><main class="app">
 <header class="appbar">
 <div class="ab-brand"><div class="logo">🧊</div><div class="ab-text"><h1><span class="ko">마음의 빙산</span><span class="en">Mind&rsquo;s Iceberg</span></h1><i id="abSub">홈</i></div></div>
@@ -2522,7 +2848,7 @@ function wrapLines(ctx,text,maxW){
 }
 function buildShareCard(){
   var m=mapData(), st=m.st, defA=m.defA;
-  var T=dominantTheme(m.surf);
+  var T=cardPalette(dominantTheme(m.surf));
   var W=1080,H=1350;
   var c=document.createElement('canvas'); c.width=W; c.height=H;
   var x=c.getContext('2d');
@@ -2532,15 +2858,15 @@ function buildShareCard(){
   g.addColorStop(0,T.sky[0]); g.addColorStop(.42,T.sea[0]); g.addColorStop(.8,T.sea[1]); g.addColorStop(1,T.sea[2]);
   x.fillStyle=g; x.fillRect(0,0,W,H);
   var rg=x.createRadialGradient(900,90,0,900,90,460);
-  rg.addColorStop(0,'rgba(255,255,255,.95)'); rg.addColorStop(1,'rgba(255,255,255,0)');
+  rg.addColorStop(0,(T.glow||'rgba(255,255,255,.95)')); rg.addColorStop(1,'rgba(255,255,255,0)');
   x.fillStyle=rg; x.fillRect(340,0,740,640);
 
   /* 브랜드 */
   x.fillStyle=T.accent; x.font=f(21,800); x.textAlign='left'; x.textBaseline='alphabetic';
   x.fillText('MOOD ICEBERG · UNCONSCIOUS MAP',80,92);
   x.fillStyle=T.ink; x.font=f(46,800); x.fillText(tr('마음의 빙산','Mind’s Iceberg'),80,152);
-  x.fillStyle='#8a7d95'; x.font=f(22,400); x.fillText(tr('기록 '+m.n+'개가 그린 수면 아래 지도','the map beneath the surface, drawn from '+m.n+' entries'),80,194);
-  x.fillStyle='#a196ab'; x.font=f(19,400); x.textAlign='right';
+  x.fillStyle=(T.sub||'#8a7d95'); x.font=f(22,400); x.fillText(tr('기록 '+m.n+'개가 그린 수면 아래 지도','the map beneath the surface, drawn from '+m.n+' entries'),80,194);
+  x.fillStyle=(T.faint||'#a196ab'); x.font=f(19,400); x.textAlign='right';
   x.fillText(cardDateStr(),1000,152);
   x.textAlign='left';
 
@@ -2553,7 +2879,7 @@ function buildShareCard(){
   x.moveTo(0,wy);
   for(var wx=0;wx<=W;wx+=28) x.quadraticCurveTo(wx+14,wy-5,wx+28,wy);
   x.stroke();
-  x.fillStyle='rgba(255,255,255,.32)'; x.fillRect(0,wy,W,16);
+  x.fillStyle=(T.band||'rgba(255,255,255,.32)'); x.fillRect(0,wy,W,16);
 
   var surf=m.surf.slice(0,3);
   var maxC=surf.length?surf[0][1]:1;
@@ -2581,10 +2907,10 @@ function buildShareCard(){
   });
   x.lineTo(peaks[peaks.length-1].x+peaks[peaks.length-1].w*0.60,wy);
   x.closePath();
-  x.fillStyle=T.peak[1]; x.globalAlpha=.85; x.fill(); x.globalAlpha=1;
+  x.fillStyle=(T.sil||T.peak[1]); x.globalAlpha=.85; x.fill(); x.globalAlpha=1;
   /* 봉우리별 파스텔 */
   peaks.forEach(function(p){
-    var tone=p.n?themeOfEmotion(p.n):T;
+    var tone=(p.n&&!T.custom)?themeOfEmotion(p.n):T;
     peakPath(p);
     var tg=x.createLinearGradient(0,wy-p.h,0,wy);
     tg.addColorStop(0,tone.peak[0]); tg.addColorStop(1,tone.peak[1]);
@@ -2601,7 +2927,7 @@ function buildShareCard(){
     x.moveTo(p.x,wy-p.h+6);
     x.quadraticCurveTo(p.x+p.w*0.17,wy-p.h*0.52,p.x+p.w*0.34,wy);
     x.lineTo(p.x,wy); x.closePath();
-    x.fillStyle=themeOfEmotion(p.n).mid[1]; x.globalAlpha=.14; x.fill(); x.globalAlpha=1;
+    x.fillStyle=((T.custom?T:themeOfEmotion(p.n)).mid[1]); x.globalAlpha=.14; x.fill(); x.globalAlpha=1;
   });
   /* 수면 아래 몸통 — 지층 3단 + 얼음 조각 아래면 */
   var body=new Path2D();
@@ -2646,20 +2972,20 @@ function buildShareCard(){
     x.font=f(fs,800);
     var w=Math.min(style.maxw||460,x.measureText(text).width+36), h=fs+26;
     x.save();
-    x.shadowColor='rgba(60,44,86,.20)'; x.shadowBlur=12; x.shadowOffsetY=4;
-    rr(x,cx-w/2,cy-h/2,w,h,h/2); x.fillStyle=style.fill||'#fffefb'; x.fill();
+    x.shadowColor=(T.shadow||'rgba(60,44,86,.20)'); x.shadowBlur=12; x.shadowOffsetY=4;
+    rr(x,cx-w/2,cy-h/2,w,h,h/2); x.fillStyle=style.fill||T.pillFill||'#fffefb'; x.fill();
     x.restore();
     x.strokeStyle=style.stroke||T.pillStroke; x.lineWidth=1.8; rr(x,cx-w/2,cy-h/2,w,h,h/2); x.stroke();
     x.fillStyle=style.color||T.ink; x.textAlign='center'; x.textBaseline='middle';
     x.fillText(text,cx,cy+1); x.textAlign='left'; x.textBaseline='alphabetic';
   }
-  if(st>=1) peaks.forEach(function(p){ if(p.n) pill(p.x,wy-p.h-38,fName(p.n),25,{maxw:300,stroke:themeOfEmotion(p.n).pillStroke,color:themeOfEmotion(p.n).ink}); });
+  if(st>=1) peaks.forEach(function(p){ if(p.n) pill(p.x,wy-p.h-38,fName(p.n),25,{maxw:300,stroke:(T.custom?T:themeOfEmotion(p.n)).pillStroke,color:(T.custom?T:themeOfEmotion(p.n)).ink}); });
   if(st>=2) pill(540,wy+56,defA.main.name,31,{maxw:560,stroke:T.mid[1]});
   if(st>=3&&m.needs.length) [0,1,2].forEach(function(i){
     if(!m.needs[i]) return;
-    pill(300+i*240,wy+204,'①②③'[i]+' '+nLabel(m.needs[i][0]),21,{maxw:214,color:T.deep[1],shadow:false});
+    pill(300+i*240,wy+204,'①②③'[i]+' '+nLabel(m.needs[i][0]),21,{maxw:214,color:(T.needInk||T.deep[1]),shadow:false});
   });
-  if(st>=2&&!m.needs.length) pill(540,wy+204,tr('아직 이름 없는 바람','a wish not named yet'),22,{maxw:420,color:T.deep[1]});
+  if(st>=2&&!m.needs.length) pill(540,wy+204,tr('아직 이름 없는 바람','a wish not named yet'),22,{maxw:420,color:(T.needInk||T.deep[1])});
 
   /* ---------- 본문 ---------- */
   function label(t,y){ x.fillStyle=T.accent; x.font=f(20,800); x.fillText(t,80,y); }
@@ -2670,7 +2996,7 @@ function buildShareCard(){
   label(tr('무의식 방어기제','UNCONSCIOUS DEFENCE'),906);
   x.fillStyle=T.ink; x.font=f(42,800);
   x.fillText(st>=2? (isEN()?defA.main.short:defA.main.name) : tr('기록 3개부터 열려요','opens at 3 entries'),80,956);
-  if(st>=2){ x.fillStyle='#7d6e8b'; x.font=f(23,400); x.fillText(defA.main.sign,80,996); }
+  if(st>=2){ x.fillStyle=(T.sub||'#7d6e8b'); x.font=f(23,400); x.fillText(defA.main.sign,80,996); }
 
   label(tr('심해 · 숨어 있던 욕구','DEEP · HIDDEN NEEDS'),1048);
   x.fillStyle=T.ink; x.font=f(38,800);
@@ -2687,7 +3013,7 @@ function buildShareCard(){
   var s0=m.surf[0]?fName(m.surf[0][0]):'○○';
   var n0=m.needs[0]?nLabel(m.needs[0][0]):'○○';
   var ftext=tr('나는 ‘'+s0+'’'+josa(s0,'이','가')+' 올라올 때 ‘'+(st>=2?defA.main.name:'○○○')+'’'+josa(st>=2?defA.main.name:'○○○','으로','로')+' 나를 지키고, 그 아래에는 ‘'+n0+'’의 바람이 숨어 있어요.','When “'+s0+'” rises, “'+(st>=2?defA.main.name:'○○○')+'” keeps me safe, and underneath hides a wish for “'+n0+'”.');
-  x.font=f(25,800); x.fillStyle=st>=3?T.ink:'#a99bb4';
+  x.font=f(25,800); x.fillStyle=st>=3?T.ink:(T.faint||'#a99bb4');
   var lines=wrapLines(x,ftext,fw-56).slice(0,2);
   lines.forEach(function(ln,i){ x.fillText(ln,fx0+28,fy+76+i*34); });
 
@@ -2695,7 +3021,7 @@ function buildShareCard(){
   x.textAlign='center';
   x.fillStyle=T.accent; x.font=f(20,800);
   x.fillText(tr('마음의 빙산 · MAEUM BINGSAN','MIND’S ICEBERG · MAEUM BINGSAN'),W/2,1310);
-  x.fillStyle='#a79bb1'; x.font=f(19,400);
+  x.fillStyle=(T.faint||'#a79bb1'); x.font=f(19,400);
   x.fillText(tr('감정과 욕구 라벨만 담았어요 · 일기 내용은 들어가지 않아요','Only feeling and need labels · no diary text'),W/2,1338);
   x.textAlign='left';
   return c;
@@ -3141,6 +3467,7 @@ function renderSettings(){
   html+='<p>'+tr('앱 전체의 언어를 바꿔요. 감정·욕구 라벨, 빙하 지도, 리포트, AI 요청 언어까지 함께 바뀌고, 선택은 이 기기에 저장돼요.','Changes the language of the whole app — feeling and need labels, the glacier map, reports and the language sent to AI. The choice is saved on this device.')+'</p>';
   html+='<div class="row"><button class="btn '+(LANG==='ko'?'':'secondary')+' small" onclick="setLang(\'ko\')">한국어</button><button class="btn '+(LANG==='en'?'':'secondary')+' small" onclick="setLang(\'en\')">English</button></div>';
   html+='</div>';
+  html+=themeSettingsHTML();
   html+='<div class="sec"><div class="sec-h">'+tr('⏰ 매일 체크인 리마인더','⏰ Daily check-in reminder')+'</div>';
   html+='<p>'+tr('정한 시간이 되면 오늘 마음 기록을 부드럽게 권해드려요. 하루 한 번, 30초면 충분해요.','At the time you choose, I will gently suggest today’s entry. Once a day, thirty seconds is enough.')+'</p>';
   html+='<div class="remrow"><div class="rl"><b>'+tr('매일 체크인 알림','Daily check-in')+'</b>'+(rem.on? tr('켜짐 · 매일 '+esc(rem.time),'on · daily at '+esc(rem.time)) : tr('꺼짐 · 켜면 알려드려요','off · turn it on and I will remind you'))+'</div><button class="switch '+(rem.on?'on':'')+'" id="remSwitch" aria-pressed="'+(rem.on?'true':'false')+'" aria-label="'+tr('매일 체크인 알림 켜기/끄기','turn daily check-in on or off')+'" onclick="toggleReminder()"><i></i></button></div>';
@@ -3420,6 +3747,125 @@ loadReminder();
 startRemindLoop();
 cloudLoad();
 if(cloudOn()) cloudSync(true).catch(function(){});
+
+/* =========================================================
+   🌙 다크 심해 모드 (야간 테마) — html[data-theme="deep"]
+   · 설정에서 라이트/다크를 고르면 이 기기(localStorage)에 저장한다.
+   · 예시 데이터 체험 중에는 저장하지 않는다(내 기록·설정 보호).
+   · 인쇄/PDF는 @media print라서 밝은 종이 그대로 나온다.
+   ========================================================= */
+var LS_THEME='maeum-theme';
+var THEME='light';
+try{ if(String(localStorage.getItem(LS_THEME)||'')==='deep') THEME='deep'; }catch(e){}
+function inDemo(){ return (typeof DEMO_ON!=='undefined'&&DEMO_ON); }
+function themeDeep(){ return THEME==='deep'; }
+function applyTheme(){
+  try{ document.documentElement.setAttribute('data-theme',THEME==='deep'?'deep':'light'); }catch(e){}
+  var m=document.querySelector('meta[name="theme-color"]');
+  if(m) m.setAttribute('content',THEME==='deep'?'#0b1420':'#fbf7f3');
+}
+function setTheme(t){
+  var next=(String(t)==='deep')?'deep':'light';
+  if(next===THEME){ if(currentView==='settings') renderSettings(); return; }
+  THEME=next;
+  if(!inDemo()){ try{ localStorage.setItem(LS_THEME,THEME); }catch(e){} }
+  applyTheme();
+  if(currentView==='settings') renderSettings();
+  try{
+    toast(THEME==='deep'
+      ? tr('다크 심해 모드로 바꿨어요 · 밤에도 눈이 편해요','Deep-sea dark theme on · easier on the eyes at night')
+      : tr('라이트 테마로 돌아왔어요','Back to the light theme'));
+  }catch(e){}
+}
+function themeSettingsHTML(){
+  var deep=THEME==='deep';
+  return '<div class="sec"><div class="sec-h">🌙 '+tr('테마','Theme')+'</div>'
+   +'<p>'+tr('밤에는 눈이 덜 부신 <b>다크 심해</b> 테마를 쓸 수 있어요. 선택은 이 기기에만 저장되고, 예시 체험 중에는 저장되지 않아요.','At night you can use the <b>deep-sea</b> theme, easier on the eyes. The choice stays on this device and is not saved during the example walkthrough.')+'</p>'
+   +'<div class="row"><button type="button" class="btn '+(deep?'secondary':'')+' small" aria-pressed="'+(deep?'false':'true')+'" onclick="setTheme(\'light\')">☀️ '+tr('라이트','Light')+'</button>'
+   +'<button type="button" class="btn '+(deep?'':'secondary')+' small" aria-pressed="'+(deep?'true':'false')+'" onclick="setTheme(\'deep\')">🌙 '+tr('다크 심해','Deep sea')+'</button></div>'
+   +'<p class="quiet" style="margin-top:9px">'+tr('지금 테마: ','Now: ')+(deep?tr('다크 심해 · 어두운 남색 바탕','Deep sea · dark navy'):tr('라이트 · 밝은 종이 바탕','Light · paper'))+'</p></div>';
+}
+applyTheme();
+
+/* =========================================================
+   🖼 공유 카드 테마 3종 — 지도 화면에서 고른 테마가 PNG에도 그대로
+   · 기본 빙하  : 지금처럼 그날 가장 많은 감정 색을 따라간다.
+   · 깊은 밤바다: 달빛이 비치는 심해 남색.
+   · 새벽 안개  : 새벽 물안개 같은 옅은 회청색.
+   · 체험 모드에서도 3종 전환이 되고, 체험 중에는 localStorage에 쓰지 않는다.
+   ========================================================= */
+var LS_CARD_THEME='maeum-card-theme';
+var CARD_THEMES=[
+  {key:'glacier',ko:'기본 빙하',en:'Glacier'},
+  {key:'night',ko:'깊은 밤바다',en:'Night sea'},
+  {key:'dawn',ko:'새벽 안개',en:'Dawn mist'}
+];
+var CARD_THEME='glacier';
+try{ var __cth=String(localStorage.getItem(LS_CARD_THEME)||''); if(__cth==='night'||__cth==='dawn'||__cth==='glacier') CARD_THEME=__cth; }catch(e){}
+var CARD_PALETTES={
+  night:{
+    sky:['#0a1526','#0f2033'],
+    sea:['#0b1a2b','#122c46','#0d2136','#071625'],
+    peak:['#e3f0fb','#8fb6d6'], mid:['#35618a','#1f4560'], deep:['#153449','#081a2a'],
+    accent:'#9dcbe8', ink:'#f1f8fd', water:'#2d5273', pill:'#132a40', pillStroke:'#34597a',
+    pillFill:'#0f2537', sub:'#a9c3d8', faint:'#7f9cb5', band:'rgba(200,228,255,.18)',
+    glow:'rgba(200,230,255,.5)', shadow:'rgba(0,0,0,.42)', sil:'#3c6484', needInk:'#bcd9ee'
+  },
+  dawn:{
+    sky:['#fdf9f7','#f1edf3'],
+    sea:['#eff1f5','#e6e9ef','#d7dce4','#b0b9c7'],
+    peak:['#ffffff','#dfe6ee'], mid:['#b9c6d6','#93a5b9'], deep:['#77879c','#4d5a70'],
+    accent:'#6c7c96', ink:'#38445a', water:'#cdd5e0', pill:'#f7f9fc', pillStroke:'#dbe2ea',
+    pillFill:'#fbfcfe', sub:'#6f7989', faint:'#98a2b2', band:'rgba(255,255,255,.5)',
+    glow:'rgba(255,255,255,.9)', shadow:'rgba(60,70,90,.18)', sil:'#a9b7c6'
+  }
+};
+function cardPalette(base){
+  var p=CARD_PALETTES[CARD_THEME];
+  if(!p) return base;
+  var o={},k;
+  for(k in p){ if(Object.prototype.hasOwnProperty.call(p,k)) o[k]=p[k]; }
+  o.custom=true;
+  return o;
+}
+function cardThemeHTML(){
+  return '<div class="card-themes" role="group" aria-label="'+tr('공유 카드 테마','Share card theme')+'">'
+    +CARD_THEMES.map(function(t){
+      var on=(CARD_THEME===t.key);
+      return '<button type="button" class="ct-btn" data-ct="'+t.key+'" aria-pressed="'+(on?'true':'false')+'" onclick="setCardTheme(\''+t.key+'\')"><i class="ct-sw '+t.key+'"></i>'+tr(t.ko,t.en)+'</button>';
+    }).join('')+'</div>';
+}
+function setCardTheme(k){
+  if(k!=='glacier'&&k!=='night'&&k!=='dawn') return;
+  CARD_THEME=k;
+  if(!inDemo()){ try{ localStorage.setItem(LS_CARD_THEME,k); }catch(e){} }
+  var btns=document.querySelectorAll('[data-ct]'),i;
+  for(i=0;i<btns.length;i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-ct')===k?'true':'false');
+  cardPreviewInto('mapCardPreview');
+  if(inDemo()){ try{ demoBuildCardPreview(); }catch(e){} }
+  var t=null,j;
+  for(j=0;j<CARD_THEMES.length;j++){ if(CARD_THEMES[j].key===k) t=CARD_THEMES[j]; }
+  if(t){ try{ toast(tr('카드 테마를 ‘'+t.ko+'’로 바꿨어요','Card theme set to “'+t.en+'”')); }catch(e){} }
+}
+function cardPreviewInto(id){
+  var frame=document.getElementById(id);
+  if(!frame) return;
+  frame.innerHTML='<div class="ct-load" style="text-align:center;padding:22px 8px"><span class="spin"></span> '+tr('카드를 만드는 중…','Building the card…')+'</div>';
+  setTimeout(function(){
+    var f=document.getElementById(id);
+    if(!f) return;
+    try{
+      var c=buildShareCard();
+      c.className='card-preview-canvas';
+      c.setAttribute('role','img');
+      c.setAttribute('aria-label',tr('선택한 테마로 만든 공유 카드 미리보기','Share card preview in the chosen theme'));
+      f.innerHTML='';
+      f.appendChild(c);
+    }catch(e){
+      f.innerHTML='<div class="empty" style="padding:20px 8px">'+tr('미리보기를 만들지 못했어요.','The preview could not be built.')+'</div>';
+    }
+  },60);
+}
 </script><script>
 /* PWA: 설치형 앱(홈 화면 추가·Play 스토어 패키지) 지원 — 기존 앱 코드는 건드리지 않습니다. */
 (function(){
@@ -4809,14 +5255,18 @@ function renderMap(){
     html+='<div class="card"><div class="empty">'+tr('아직 지도에 그릴 단서가 없어요 🧊<br>서로 다른 날에 기록이 세 개쯤 모이면 첫 단서를 보여드릴게요.','No clues to draw yet 🧊<br>Around three entries on different days and the first clue appears.')+'</div><button class="btn" style="margin-top:6px" onclick="startNew()">'+tr('☁️ 기록 남기기','☁️ Write an entry')+'</button><button class="btn ghost small demo-entry" style="margin-top:6px" onclick="startDemo()">'+tr('🧊 예시 기록으로 먼저 구경하기','🧊 Look around with example entries')+'</button></div>';
   }
   if(a.n>0&&!DEMO_ON){
-    html+='<div class="card" style="background:linear-gradient(120deg,#f9f4fb,#eef4f2);border-color:#e5dbee"><div class="card-title">🧊 '+tr('내 빙하 카드 공유','Share my iceberg card')+'</div><p class="prompt">'+tr('감정·욕구 라벨만 담은 익명 카드(PNG)예요. 일기 원문과 상황은 들어가지 않아요.','An anonymous PNG with only feeling and need labels. No diary text or situations.')+'</p><div class="row"><button class="btn small" onclick="shareIcebergCard()">'+tr('📤 공유','📤 Share')+'</button><button class="btn secondary small" onclick="saveShareCard()">'+tr('🖼 이미지 저장','🖼 Save image')+'</button></div></div>';
+    html+='<div class="card" style="background:linear-gradient(120deg,#f9f4fb,#eef4f2);border-color:#e5dbee"><div class="card-title">🧊 '+tr('내 빙하 카드 공유','Share my iceberg card')+'</div><p class="prompt" style="margin-bottom:7px">'+tr('감정·욕구 라벨만 담은 익명 카드(PNG)예요. 일기 원문과 상황은 들어가지 않아요.','An anonymous PNG with only feeling and need labels. No diary text or situations.')+'</p>'
+      +'<p class="quiet" style="margin:0 0 8px">'+tr('테마를 고르면 아래 미리보기와 저장·공유 이미지에 그대로 반영돼요.','Pick a theme — the preview and the saved or shared image follow it.')+'</p>'
+      +cardThemeHTML()
+      +'<div class="card-frame" id="mapCardPreview"><div class="ct-load" style="text-align:center;padding:22px 8px"><span class="spin"></span> '+tr('카드를 만드는 중…','Building the card…')+'</div></div>'
+      +'<div class="row"><button class="btn small" onclick="shareIcebergCard()">'+tr('📤 공유','📤 Share')+'</button><button class="btn secondary small" onclick="saveShareCard()">'+tr('🖼 이미지 저장','🖼 Save image')+'</button></div></div>';
   }
   html+=demoExtrasHTML();
   if(!DEMO_ON){
     html+='<div class="row"><button class="btn" onclick="startNew()">'+tr('☁️ 오늘 마음 기록하기','☁️ Log today’s feeling')+'</button><button class="btn secondary" onclick="show(\'report\')">'+tr('리포트 보기','See report')+'</button></div>';
   }
   el.innerHTML=html;
-  if(DEMO_ON) demoBuildCardPreview();
+  if(DEMO_ON) demoBuildCardPreview(); else cardPreviewInto('mapCardPreview');
 }
 
 /* ---------- 층 / 패턴 근거 ---------- */
@@ -6028,6 +6478,7 @@ function demoExtrasHTML(){
     +(s? '<p class="quiet" style="margin-top:9px">'+tr('그 아래에 ‘'+esc(s.name)+'’의 결도 함께 보여요.','A thread of “'+esc(s.name)+'” shows underneath too.')+'</p>' : '')
     +'<p class="quiet" style="margin-top:8px">'+tr('내 기록이 쌓이면 기록마다 심층 리포트에서 내 방어 방식을 볼 수 있어요.','As your entries gather, each entry’s deep report shows your own defence.')+'</p></div>';
   h+='<div class="card"><div class="card-title">🖼 '+tr('공유 카드 미리보기','Share card preview')+'</div>'
+    +cardThemeHTML()
     +'<div class="demo-card-frame" id="demoCardFrame"><div class="empty" style="padding:26px 6px"><span class="spin"></span> '+tr('카드를 만드는 중…','Building the card…')+'</div></div>'
     +'<p class="quiet" style="margin-top:9px">'+tr('감정·욕구 라벨만 담은 1080×1350 익명 카드예요. 일기 원문은 들어가지 않아요. 내 기록으로도 같은 카드를 공유할 수 있어요.','A 1080×1350 anonymous card with only feeling and need labels — no diary text. Your own entries make the same card.')+'</p></div>';
   h+='<div class="card demo-entry"><div class="card-title">'+tr('예시는 여기까지예요','The sample stops here')+'</div>'
@@ -6074,6 +6525,18 @@ function demoBuildCardPreview(){
 })();
 
 try{ renderDemoBanner(); }catch(e){}
+/* 체험을 나가면 이 기기에 저장된 테마로 되돌린다(체험 중 바꾼 테마는 남기지 않는다) */
+(function(){
+  var base=(typeof window.endDemo==='function')?window.endDemo:null;
+  if(!base) return;
+  window.endDemo=function(){
+    var r=base.apply(this,arguments);
+    try{ THEME=(String(localStorage.getItem(LS_THEME)||'')==='deep')?'deep':'light'; applyTheme(); }catch(e){}
+    try{ var c=String(localStorage.getItem(LS_CARD_THEME)||''); CARD_THEME=(c==='night'||c==='dawn')?c:'glacier'; }catch(e){}
+    try{ if(currentView==='settings') renderSettings(); }catch(e){}
+    return r;
+  };
+})();
 </script>
 <script>
 /* =========================================================
